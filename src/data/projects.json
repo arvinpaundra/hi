@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Voca",
+    "tagline": "Remember every word.",
+    "preview": {
+      "kind": "card",
+      "image": "https://voca.arvinpaundra.xyz/og.png"
+    },
+    "description": "Flashcards for learning vocab in any language, Japanese and Chinese included. FSRS spaced repetition picks which words come back and when, so you only sweat the ones you're about to forget.",
+    "highlights": [
+      "Four drill types, word to meaning and back, each on its own schedule",
+      "Hiragana and pinyin drills, for when reading it is the hard part",
+      "Import a CSV, grab a community deck, then watch your heatmap fill up"
+    ],
+    "stack": [
+      "TypeScript",
+      "Effect",
+      "Bun",
+      "React",
+      "PostgreSQL",
+      "Kubernetes",
+      "Cloudflare Pages"
+    ],
+    "links": {
+      "live": "https://voca.arvinpaundra.xyz"
+    }
+  },
+  {
+    "name": "float",
+    "tagline": "Spotify lyrics that float on your screen, synced line by line.",
+    "preview": {
+      "kind": "image",
+      "src": "/previews/float.webp",
+      "alt": "float on the desktop, showing the album cover and the synced lyrics of the current song"
+    },
+    "description": "A tiny always-on-top player for macOS and Linux. It follows whatever's on Spotify and scrolls the lyrics with it. Clicks go right through to the window behind, unless you hover over it, so it never gets in your way.",
+    "install": [
+      "curl -fsSL https://raw.githubusercontent.com/arvinpaundra/float/master/install.sh | bash"
+    ],
+    "highlights": [
+      "Tap a lyric to jump to that part of the song",
+      "Lyrics come from LRCLIB and get cached locally in SQLite",
+      "One-line install, release checked, no sudo needed"
+    ],
+    "stack": [
+      "Rust",
+      "Tauri",
+      "TypeScript",
+      "Effect",
+      "Bun",
+      "SQLite"
+    ],
+    "links": {
+      "repo": "https://github.com/arvinpaundra/float"
+    }
+  },
+  {
+    "name": "bean",
+    "tagline": "Beanstalkd from your terminal, in pure Effect TypeScript.",
+    "preview": {
+      "kind": "image",
+      "src": "/previews/bean.webp",
+      "alt": "bean monitor showing live job counts and flow rates for a busy notifications tube"
+    },
+    "description": "A Beanstalkd (job queue) client that talks straight to the server over TCP. Run quick one-off commands, watch a tube live, or stay in the interactive shell, where one connection stays open the whole time.",
+    "highlights": [
+      "Live monitor with flow rates, plus alerts when a number goes past your limit",
+      "Drain a tube without the panic: set a job limit or do a dry run first",
+      "One binary, built with Bun"
+    ],
+    "stack": [
+      "TypeScript",
+      "Effect",
+      "Bun",
+      "Beanstalkd"
+    ],
+    "links": {
+      "repo": "https://github.com/arvinpaundra/bean"
+    }
+  }
+]

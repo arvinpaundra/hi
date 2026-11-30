@@ -1,0 +1,23 @@
+[
+  {
+    "company": "Delta HQ",
+    "role": "Backend Developer",
+    "start": "2025-02",
+    "end": null,
+    "summary": "Working on the backend of a hotel property management system, mainly handling the booking engine and payments, and sometimes OTA integrations like Airbnb."
+  },
+  {
+    "company": "Komerce",
+    "role": "Backend Developer",
+    "start": "2023-08",
+    "end": "2025-02",
+    "summary": "Worked on backend services for fulfillment and shipping products, with a focus on performance, automation for the finance team and keeping production stable."
+  },
+  {
+    "company": "Kampus Merdeka",
+    "role": "Backend Developer (Internship)",
+    "start": "2022-08",
+    "end": "2022-12",
+    "summary": "Led the backend for an education platform built in Go as the program's final project, from development through deployment."
+  }
+]

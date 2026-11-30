@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hi",
+  "compatibility_date": "2026-11-01",
+  // No "main": every page is prerendered, so Cloudflare only serves files.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "hi.arvinpaundra.xyz", "custom_domain": true }]
+}
