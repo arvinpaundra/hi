@@ -23,7 +23,12 @@ export const ProfilePage = <M>(h: Html.H<M>) =>
       h.h1(profile.name)
     ),
     h.section.class("prose").children(
-      ...profile.bio.map((paragraph, i) => Paragraph(h, paragraph, i))
+      ...profile.bio.map((paragraph, i) => Paragraph(h, paragraph, i)),
+      h.div.class("domain-card").children(
+        h.span.class("domain-dot"),
+        h.span.class("domain-name").children(profile.domain.name),
+        h.span.class("domain-note").children(profile.domain.note)
+      )
     ),
     profile.spotify.length > 0 &&
       h.section.class("ledger").children(

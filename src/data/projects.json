@@ -1,6 +1,6 @@
 [
   {
-    "name": "Voca",
+    "name": "voca",
     "tagline": "Remember every word.",
     "preview": {
       "kind": "card",
@@ -23,6 +23,30 @@
     ],
     "links": {
       "live": "https://voca.arvinpaundra.xyz"
+    }
+  },
+  {
+    "name": "ts",
+    "tagline": "TypeScript from zero to advanced types, one real project at a time.",
+    "preview": {
+      "kind": "card",
+      "image": "https://ts.arvinpaundra.xyz/og.png"
+    },
+    "description": "A hands-on TypeScript course. Each lesson goes concept, real use case, exercise. The core modules build Relay, a webhook-ingestion and job-processing service. The extras cover testing, .d.ts files, concurrency, networking and tsbox, a small rootless container CLI.",
+    "highlights": [
+      "Exercises run in the browser: Monaco editor, live type-checking and tests",
+      "Goes past the basics into type-level programming and how the checker really decides",
+      "Progress is saved in your browser, module by module"
+    ],
+    "stack": [
+      "TypeScript",
+      "Effect",
+      "Bun",
+      "Astro",
+      "Cloudflare Workers"
+    ],
+    "links": {
+      "live": "https://ts.arvinpaundra.xyz"
     }
   },
   {

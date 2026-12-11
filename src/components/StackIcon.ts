@@ -1,7 +1,9 @@
 import type { Html } from "@effect/ui/html"
 import {
+  siAstro,
   siBun,
   siCloudflarepages,
+  siCloudflareworkers,
   siEffect,
   siKubernetes,
   siPostgresql,
@@ -22,6 +24,8 @@ const icons: Readonly<Record<string, { readonly path: string }>> = {
   "PostgreSQL": siPostgresql,
   "Kubernetes": siKubernetes,
   "Cloudflare Pages": siCloudflarepages,
+  "Cloudflare Workers": siCloudflareworkers,
+  "Astro": siAstro,
   "Rust": siRust,
   "Tauri": siTauri,
   "SQLite": siSqlite

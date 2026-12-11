@@ -16,7 +16,7 @@
   --accent-text: #e8b86a;
   --sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --column: 680px;
+  --column: 760px;
   color-scheme: dark;
 }
 
@@ -75,6 +75,17 @@ h1 {
 
 .prose { padding: 32px 0 8px; }
 .prose .para { color: var(--prose); font-size: 1.075rem; margin: 0 0 16px; max-width: 60ch; }
+/* Domain card: same frame as the track cards, one amber dot, the domain in mono. */
+.domain-card {
+  display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 0;
+  max-width: 100%; margin: 4px 0 16px; padding: 5px 12px;
+  border: 1px solid var(--border); border-radius: 999px; background: #0b0b0b;
+}
+.domain-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent); }
+.domain-name { font-family: var(--mono); font-size: 0.78rem; color: var(--fg); }
+.domain-note { color: var(--muted); font-size: 0.8rem; }
+/* Two lines on a phone: a pill that tall reads as a blob, so square it off. */
+@media (max-width: 520px) { .domain-card { border-radius: 10px; padding: 6px 12px; } }
 
 /* Inline mention chip with a kit Tooltip. */
 .mention-wrap { display: inline; }
@@ -156,12 +167,13 @@ a.track:hover .track-go { color: var(--accent-text); }
 
 /* Projects as specimens: header, a plate in one shared frame, a caption grid. */
 .specimens { display: grid; gap: 0; }
-.specimen { padding: 56px 0 60px; border-bottom: 1px solid var(--border); }
-.specimen:last-child { border-bottom: 0; }
+.specimen-col { display: contents; }
+.specimen { padding: 56px 0 28px; border-top: 1px solid var(--border); }
+.specimen.is-first { border-top: 0; }
 .specimen-head { display: grid; grid-template-columns: 40px 1fr auto; gap: 0 16px; align-items: baseline; margin-bottom: 22px; }
 .specimen-no { font: 500 11.5px/1 var(--mono); letter-spacing: 0.08em; color: var(--accent-text); }
 .specimen-name { margin: 0; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
-.specimen-tagline { margin: 6px 0 0; color: var(--muted); max-width: 44ch; }
+.specimen-tagline { margin: 6px 0 0; color: var(--muted); font-size: 0.9rem; max-width: 44ch; }
 .specimen-links { display: flex; gap: 18px; margin: 0; }
 
 .plate {
@@ -172,6 +184,16 @@ a.track:hover .track-go { color: var(--accent-text); }
 .plate.is-link:hover img { transform: scale(1.015); filter: none; }
 .plate.is-link:hover { border-color: var(--border-strong); }
 .plate-domain { position: absolute; left: 12px; bottom: 12px; padding: 2px 8px; border-radius: 5px; background: rgb(0 0 0 / 0.72); color: var(--fg); font-size: 12px; }
+/* Screenshot plates open a lightbox: the popover sizes to the image, so a click on the dimmed
+   backdrop counts as outside and closes it. */
+.plate-zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.plate-zoom:hover img { transform: scale(1.015); filter: none; }
+.lightbox {
+  width: min(1200px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; overflow: hidden;
+  border: 1px solid var(--border-strong); border-radius: 12px; background: #0b0b0b;
+}
+.lightbox img { display: block; width: 100%; height: auto; max-height: calc(100vh - 34px); object-fit: contain; filter: none; }
+.lightbox::backdrop { background: rgb(0 0 0 / 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 /* Drawn plates sit on the same faded column grid as the hero. */
 .plate.is-drawn::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -189,7 +211,7 @@ a.track:hover .track-go { color: var(--accent-text); }
 
 /* Stack as a caption strip under the plate: grey logos that light up on hover. */
 .specimen-stack {
-  display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none;
+  display: flex; flex-wrap: wrap; gap: 10px 14px; list-style: none;
   margin: 0; padding: 16px 2px 18px; border-bottom: 1px dashed var(--border);
   font: 11.5px/1 var(--mono); letter-spacing: 0.04em; color: var(--subtle);
 }
@@ -199,6 +221,24 @@ a.track:hover .track-go { color: var(--accent-text); }
 .stack-dot { width: 5px; height: 5px; margin: 0 4px; border-radius: 50%; background: currentColor; flex: none; }
 .specimen-caption { margin-top: 20px; }
 .specimen-caption .body { max-width: 62ch; }
+/* Folded, the button floats over the faded last line; open, it sits under the content. */
+.specimen-caption { position: relative; align-self: start; }
+/* The fold eases between three lines and full height: a 0fr row can't shrink below the inner
+   min-height, so 0fr → 1fr animates from the three-line cut to the content's own height. */
+.fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.specimen-caption.is-open .fold { grid-template-rows: 1fr; }
+.fold-inner { min-height: 3lh; overflow: hidden; font-size: 0.95rem; }
+.specimen-caption:not(.is-open) .fold-inner { mask-image: linear-gradient(to bottom, #000 35%, transparent 100%); }
+@media (prefers-reduced-motion: reduce) { .fold { transition: none; } }
+.specimen-caption:not(.is-open) .more { position: absolute; left: 50%; bottom: 0; margin: 0; translate: -50% 0; }
+.more {
+  display: block; margin: 14px auto 0; padding: 6px 16px; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / 0.16); border-radius: 999px;
+  background: rgb(12 12 12 / 0.55); backdrop-filter: blur(6px);
+  font: 500 12px/1.4 var(--mono); letter-spacing: 0.04em; color: rgb(255 255 255 / 0.6);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.more:hover { color: var(--fg); border-color: rgb(255 255 255 / 0.32); background: rgb(255 255 255 / 0.04); }
 .install {
   position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; margin-top: 24px;
   border: 1px solid var(--border); border-radius: 8px; background: rgb(255 255 255 / 0.04);
@@ -237,7 +277,24 @@ a.track:hover .track-go { color: var(--accent-text); }
   .specimen-links { margin-top: 4px; }
 }
 
+/* Once the reading column is at full width, projects sit in it as two independent stacks.
+   The tagline keeps two lines so plates line up across the columns. */
+@media (min-width: 720px) {
+  .specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+  .specimen-head { grid-template-columns: 28px 1fr auto; column-gap: 10px; }
+  .specimen-col { display: flex; flex-direction: column; }
+  .specimen-col > .specimen:first-child { border-top: 0; }
+  .specimen-tagline { min-height: 2lh; }
+  /* Two rows of 14px logos plus padding and the dashed rule, so cards side by side match. */
+  .specimen-stack { min-height: calc(16px + 14px + 10px + 14px + 18px + 1px); }
+  .specimen-name { font-size: clamp(1.5rem, 1.1rem + 0.8vw, 1.75rem); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .lightbox:popover-open { animation: zoom-in 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .lightbox:popover-open::backdrop { animation: fade-in 0.3s ease-out; }
+  @keyframes zoom-in { from { opacity: 0; transform: scale(0.96); } }
+  @keyframes fade-in { from { opacity: 0; } }
   .main > * { animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
 }

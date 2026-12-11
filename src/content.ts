@@ -18,6 +18,8 @@ export interface Profile {
   readonly headline: string
   readonly location: string
   readonly bio: ReadonlyArray<string>
+  // A small card under the bio: the domain this site runs on, and a note about it.
+  readonly domain: { readonly name: string; readonly note: string }
   // Words in the bio shown as a chip with a tooltip and a link. The logo comes from StackIcon.
   readonly mentions: Readonly<Record<string, { readonly href: string; readonly tip: string }>>
   readonly spotify: ReadonlyArray<Track>

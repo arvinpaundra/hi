@@ -7,6 +7,10 @@
     "Hi, I'm Arvin. I'm a software engineer based in Indonesia, and I've spent the last few years building services for hospitality, logistics and e-commerce.",
     "I mostly write Go and TypeScript. Lately I've been enjoying Effect, and I use it for the small tools I build for myself."
   ],
+  "domain": {
+    "name": "arvinpaundra.xyz",
+    "note": "I manage this domain and its subdomains."
+  },
   "mentions": {
     "Effect": {
       "href": "https://effect.website",
@@ -37,22 +41,6 @@
       "album": "Menari Dengan Bayangan",
       "year": 2019,
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d623688488865906052ef96b"
-    },
-    {
-      "id": "4qqMPUmuvVukyvFHHPty2H",
-      "title": "Laut yang Tenang",
-      "artist": "Bernadya",
-      "album": "Semoga Hanya di Mimpi",
-      "year": 2026,
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0251b3680373f9e0832d3b764f"
-    },
-    {
-      "id": "7q0rpYkJLqXduCHgMXE5oA",
-      "title": "六月は雨上がりの街を書く",
-      "artist": "Yorushika",
-      "album": "だから僕は音楽を辞めた",
-      "year": 2019,
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b1b3b83ffee5925197e7ef2c"
     }
   ],
   "skills": {
@@ -87,6 +75,6 @@
   },
   "pages": {
     "work": "A short look at where I've worked.",
-    "projects": "Stuff I made because I wanted it to exist. Mostly Effect and Bun."
+    "projects": "Things I built to learn, or because I needed them."
   }
 }
